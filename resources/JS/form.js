@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
+    const timer = document.querySelector('#timer');
+    if (!timer || timer.value=='')
+        return
+
 
 
     const question = document.querySelector('#question');
@@ -53,9 +57,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         const watermelon= element.createAnswer();
         answer.replaceChildren(watermelon[0]);
 
+        const field = document.querySelector('.tmp');
+        field.addEventListener('change', () => {
+
+
+            const formData = new FormData(field);
+            const data = Object.fromEntries(formData.entries());
+            sessionStorage.setItem(key,`${data["choice"]}!;${watermelon[1]}!`);
+
+
+            console.log(data);
+            console.log(sessionStorage.getItem(key));
+
+
+        });
     });
-
-
 
     choose.querySelector('.button').click();
 

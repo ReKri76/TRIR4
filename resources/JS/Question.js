@@ -65,9 +65,9 @@ class Question {
     }
 
     /**
-     * @returns {[HTMLElement, string[]]} - форма вопроса и ответ;
+     * @returns {[HTMLFormElement, string[]]} - форма вопроса и ответ;
      * @example
-     *          <div class="tmp">
+     *          <form class="tmp">
      *              <label for="id">
      *                  label
      *              </label>
@@ -75,6 +75,13 @@ class Question {
      *          </div>
      * */
     createAnswer() {
+
+        //Тасование Кнута
+        for (let i = this.#choices.length-1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [this.#choices[i], this.#choices[j]] = [this.#choices[j], this.#choices[i]];
+        }
+
         switch (this.#type) {
             case "single" :
                 return this.#single();
@@ -90,7 +97,7 @@ class Question {
     }
 
     #single(){
-        let quiz = document.createElement('div');
+        let quiz = document.createElement('form');
         quiz.classList.add('tmp');
 
         this.#choices.forEach(choice => {
@@ -110,7 +117,7 @@ class Question {
     }
 
     #choose(){
-        let quiz = document.createElement('div');
+        let quiz = document.createElement('form');
         quiz.classList.add('tmp');
 
         let label = document.createElement('label');
@@ -134,7 +141,7 @@ class Question {
     }
 
     #multiply() {
-        let quiz = document.createElement('div');
+        let quiz = document.createElement('form');
         quiz.classList.add('tmp');
 
         this.#choices.forEach(choice => {
@@ -153,7 +160,7 @@ class Question {
     }
 
     #free() {
-        let quiz = document.createElement('div');
+        let quiz = document.createElement('form');
         quiz.classList.add('tmp');
 
         let label = document.createElement('label');

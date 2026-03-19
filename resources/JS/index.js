@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     startButton.addEventListener('click', () => {
 
-        localStorage.setItem('start', timeInput.value);
+        sessionStorage.setItem('start', timeInput.value);
         sessionStorage.setItem('isStart', 'true');
         window.location.replace('./form.html');
     });
