@@ -1,0 +1,33 @@
+body{
+    background-color: RGB(0, 0, 0);
+    font-family: "Chirp", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: RGB(231, 233, 234);
+}
+
+h2{
+    text-align: right;
+}
+
+.block{
+    border-radius: 20px 20px 20px 20px;
+    border: 1px solid RGB(83, 100, 113);
+    margin: 0 auto;
+    display: block;
+}
+
+section{
+    font-size: 5em;
+    text-align: center;
+    max-width: 10em;
+}
+
+button{
+    background-color: RGB(255, 255, 255);
+    color: RGB(0, 0, 0);
+    font-size: 3em;
+}
+
+form{
+    text-align: center;
+    font-size: 2em;
+}
