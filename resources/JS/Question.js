@@ -167,7 +167,7 @@ class Question {
 
         let input = document.createElement('input');
         input.setAttribute('type', 'text');
-        input.setAttribute('name', 'free-answer');
+        input.setAttribute('name', 'choice');
         input.setAttribute('placeholder', 'Введите ответ...');
 
         label.appendChild(input);
