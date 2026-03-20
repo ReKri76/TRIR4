@@ -133,7 +133,7 @@ class Question {
         select.setAttribute('name', 'choice');
         let option = document.createElement('option');
         option.setAttribute('value', '');
-        option.textContent = "выберите вариант ответа";
+        option.textContent = "--выберите вариант ответа--";
         select.appendChild(option);
 
         this.#choices.forEach(choice => {
