@@ -1,0 +1,54 @@
+body{
+    background-color: RGB(0, 0, 0);
+    font-family: "Chirp", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: RGB(231, 233, 234);
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 2em;
+}
+
+table{
+    width: 95%;
+    border: 1px solid RGB(83, 100, 113);
+    border-collapse: collapse;
+    margin: 1em;
+}
+
+th, td{
+    border: 1px solid RGB(83, 100, 113);
+    text-align: center;
+    font-size: 3em;
+}
+
+button{
+    background-color: RGB(255, 255, 255);
+    border-radius: 20px;
+    color: RGB(0, 0, 0);
+    font-size: 3em;
+    padding: 0.1em 0.2em;
+    text-align: center;
+    bottom: 1em;
+    left: 50%;
+    position: fixed;
+    transform: translateX(-50%);
+}
+
+.red{
+    background-color: RGB(255, 0, 0);
+}
+
+.green{
+    background-color: RGB(0, 255, 0);
+}
+
+div{
+    text-align: center;
+    border: 1px solid RGB(83, 100, 113);
+    border-radius: 20px;
+    font-size: 4em;
+    max-width: 5em;
+    margin: 0 auto;
+    display: block;;
+}
