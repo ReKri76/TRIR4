@@ -16,7 +16,7 @@ div.inline{
 }
 
 section.block{
-    border-radius: 20px 20px 20px 20px;
+    border-radius: 20px;
     border: 1px solid RGB(83, 100, 113);
 }
 
@@ -27,4 +27,46 @@ section.question{
 
 section.answer{
     justify-content: right;
+}
+
+#choose {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+    padding: 0 10px;
+}
+
+.button{
+    background-color: #657786;
+    font-size: 2.5em;
+    border-radius: 10px;
+    padding: 0.1em 0.2em;
+    border: none;
+    min-width : 2.5em;
+}
+
+.blue-button{
+    background-color: #1DA1F2;
+}
+
+.green-button{
+    background-color: lawngreen;
+}
+
+.choice{
+    font-size: 4em;
+}
+
+#timer {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid #444;
 }

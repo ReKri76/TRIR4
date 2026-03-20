@@ -9,7 +9,7 @@ h2{
 }
 
 .block{
-    border-radius: 20px 20px 20px 20px;
+    border-radius: 20px;
     border: 1px solid RGB(83, 100, 113);
     margin: 0 auto;
     display: block;
@@ -25,6 +25,7 @@ button{
     background-color: RGB(255, 255, 255);
     color: RGB(0, 0, 0);
     font-size: 3em;
+    padding: 0.1em 0.2em;
 }
 
 form{

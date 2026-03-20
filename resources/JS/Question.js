@@ -1,17 +1,28 @@
 class Question {
-    /** @type {"single" | "choose" | "multiply" | "free"} */
+    /**
+     * @type {"single" | "choose" | "multiply" | "free"}
+     * */
     #type;
 
-    /** Текст вопроса */
+    /**
+     *  Текст вопроса
+     *  */
     #text;
 
-    /** Варианты ответа */
+    /**
+     * Варианты ответа
+     * */
     #choices;
 
     /**
      * Правильный ответ/ы
      */
     #answer;
+
+    /**
+     * @type {HTMLFormElement}
+     * */
+    #quiz;
 
     /**
      * @param {object} data
@@ -75,12 +86,15 @@ class Question {
      *          </div>
      * */
     createAnswer() {
-
         //Тасование Кнута
         for (let i = this.#choices.length-1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [this.#choices[i], this.#choices[j]] = [this.#choices[j], this.#choices[i]];
         }
+
+        this.#quiz = document.createElement('form');
+        this.#quiz.classList.add('tmp');
+
 
         switch (this.#type) {
             case "single" :
@@ -97,9 +111,6 @@ class Question {
     }
 
     #single(){
-        let quiz = document.createElement('form');
-        quiz.classList.add('tmp');
-
         this.#choices.forEach(choice => {
             let label = document.createElement('label');
             let kiwi = document.createElement('input');
@@ -111,15 +122,12 @@ class Question {
             label.appendChild(kiwi);
             label.appendChild(document.createTextNode(choice));
 
-            quiz.appendChild(label);
+            this.#quiz.appendChild(label);
         })
-        return [quiz, [...this.#answer]];
+        return [this.#quiz, [...this.#answer]];
     }
 
     #choose(){
-        let quiz = document.createElement('form');
-        quiz.classList.add('tmp');
-
         let label = document.createElement('label');
         let select = document.createElement('select');
         select.setAttribute('name', 'choice');
@@ -136,14 +144,11 @@ class Question {
         })
 
         label.appendChild(select);
-        quiz.appendChild(label);
-        return [quiz, [...this.#answer]];
+        this.#quiz.appendChild(label);
+        return [this.#quiz, [...this.#answer]];
     }
 
     #multiply() {
-        let quiz = document.createElement('form');
-        quiz.classList.add('tmp');
-
         this.#choices.forEach(choice => {
             let label = document.createElement('label');
             let apple = document.createElement('input');
@@ -153,16 +158,13 @@ class Question {
             apple.setAttribute('name', 'choice');
             label.appendChild(apple);
             label.appendChild(document.createTextNode(choice));
-            quiz.appendChild(label);
+            this.#quiz.appendChild(label);
         });
 
-        return [quiz, [...this.#answer]];
+        return [this.#quiz, [...this.#answer]];
     }
 
     #free() {
-        let quiz = document.createElement('form');
-        quiz.classList.add('tmp');
-
         let label = document.createElement('label');
 
         let input = document.createElement('input');
@@ -171,8 +173,8 @@ class Question {
         input.setAttribute('placeholder', 'Введите ответ...');
 
         label.appendChild(input);
-        quiz.appendChild(label);
+        this.#quiz.appendChild(label);
 
-        return [quiz, [...this.#answer]];
+        return [this.#quiz, [...this.#answer]];
     }
 }

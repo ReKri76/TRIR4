@@ -31,37 +31,6 @@ function toTime(seconds){
         .join(':');
 }
 
-function saveAnswer(key, field) {
-    const values = new FormData(field).getAll('choice');
-    sessionStorage.setItem(key, JSON.stringify(values));
-}
-
-function restoreAnswer(key, field) {
-    const savedValue = sessionStorage.getItem(key);
-    if (!savedValue)
-        return;
-
-    let savedChoices;
-    try {
-        savedChoices = JSON.parse(savedValue);
-    } catch {
-        savedChoices = [savedValue];
-    }
-
-    const selectedChoices = Array.isArray(savedChoices) ? savedChoices : [savedChoices];
-
-    field.querySelectorAll('[name="choice"]').forEach((input) => {
-        if (input instanceof HTMLInputElement && (input.type === 'checkbox' || input.type === 'radio')) {
-            input.checked = selectedChoices.includes(input.value);
-            return;
-        }
-
-        if (input instanceof HTMLSelectElement || input instanceof HTMLInputElement)
-            input.value = selectedChoices[0] ?? '';
-    });
-}
-
-
 //Основой код
 document.addEventListener('DOMContentLoaded', async () => {
     const isStart = sessionStorage.getItem('isStart');
@@ -136,6 +105,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!button)
             return;
 
+        if(!button.classList.contains('green-button'))
+            button.classList.add('blue-button');
+
         const key = button.id;
         const element = new Question(json[key]);
 
@@ -145,12 +117,40 @@ document.addEventListener('DOMContentLoaded', async () => {
         answer.replaceChildren(watermelon[0]);
 
         const field = document.querySelector('.tmp');
-        restoreAnswer(key, field);
+        const saved = JSON.parse(sessionStorage.getItem(key));
+
+        if (saved) {
+            const elements = field.querySelectorAll('[name="choice"]');
+
+            elements.forEach(el => {
+                if (["checkbox", "radio"].includes(el.type)) {
+                    if (saved.includes(el.value))
+                        el.checked = true;
+                }
+                else
+                    el.value = saved[0];
+            });
+        }
+
         field.addEventListener('change', () => {
-            saveAnswer(key, field);
+            let formData = new FormData(field);
+            const data = formData.getAll("choice");
+
+            sessionStorage.setItem(key, JSON.stringify(data));
+
+            button.classList.add('green-button');
+
+            let flag = true;
+            document.querySelectorAll('.button').forEach(btn => {
+                if (!btn.classList.contains('green-button'))
+                    flag = false;
+            });
+            if (flag) {
+                sessionStorage.setItem('isStart', 'false');
+                window.location.replace('./final.html');
+            }
+
         });
     });
-
     choose.querySelector('.button').click();
-
 });
