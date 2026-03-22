@@ -91,6 +91,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const keys = Object.keys(json);
 
+    if (sessionStorage.getItem('randomQuestions')==="true") {
+        for (let i = keys.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [json[keys[j]], json[keys[i]]] = [json[keys[i]], json[keys[j]]];
+        }
+    }
+
+    sessionStorage.setItem('json', JSON.stringify(json));
+
     keys.forEach(key => {
         let button = document.createElement('button');
         button.textContent = key;
@@ -113,8 +122,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         number.textContent = key;
         question.textContent = element.text;
-        const watermelon= element.createAnswer();
-        answer.replaceChildren(watermelon[0]);
+        const watermelon= element.createAnswer(sessionStorage.getItem('randomAnswers'));
+        answer.replaceChildren(watermelon);
 
         const field = document.querySelector('.tmp');
         const saved = JSON.parse(sessionStorage.getItem(key));
@@ -139,18 +148,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             sessionStorage.setItem(key, JSON.stringify(data));
 
             button.classList.add('green-button');
-
-            let flag = true;
-            document.querySelectorAll('.button').forEach(btn => {
-                if (!btn.classList.contains('green-button'))
-                    flag = false;
-            });
-            if (flag) {
-                sessionStorage.setItem('isStart', 'false');
-                window.location.replace('./final.html');
-            }
-
         });
     });
     choose.querySelector('.button').click();
+
+    document.querySelector('#end').addEventListener('click', () => {
+        sessionStorage.setItem('isStart', 'false');
+        window.location.replace('./final.html');
+    })
 });

@@ -76,7 +76,7 @@ class Question {
     }
 
     /**
-     * @returns {[HTMLFormElement, string[]]} - форма вопроса и ответ;
+     * @returns {HTMLFormElement} - форма вопроса;
      * @example
      *          <form class="tmp">
      *              <label for="id">
@@ -85,15 +85,21 @@ class Question {
      *              <select id="id" ></select>
      *          </div>
      * */
-    createAnswer() {
-        //Тасование Кнута
-        for (let i = this.#choices.length-1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [this.#choices[i], this.#choices[j]] = [this.#choices[j], this.#choices[i]];
+    createAnswer(randomAnswers) {
+
+        if (randomAnswers==="true") {
+            //Тасование Кнута
+            for (let i = this.#choices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [this.#choices[i], this.#choices[j]] = [this.#choices[j], this.#choices[i]];
+            }
         }
 
         this.#quiz = document.createElement('form');
         this.#quiz.classList.add('tmp');
+        this.#quiz.onsubmit = () => {
+            return false;
+        }
 
 
         switch (this.#type) {
@@ -124,7 +130,7 @@ class Question {
 
             this.#quiz.appendChild(label);
         })
-        return [this.#quiz, [...this.#answer]];
+        return this.#quiz;
     }
 
     #choose(){
@@ -145,7 +151,7 @@ class Question {
 
         label.appendChild(select);
         this.#quiz.appendChild(label);
-        return [this.#quiz, [...this.#answer]];
+        return this.#quiz;
     }
 
     #multiply() {
@@ -161,7 +167,7 @@ class Question {
             this.#quiz.appendChild(label);
         });
 
-        return [this.#quiz, [...this.#answer]];
+        return this.#quiz;
     }
 
     #free() {
@@ -175,6 +181,6 @@ class Question {
         label.appendChild(input);
         this.#quiz.appendChild(label);
 
-        return [this.#quiz, [...this.#answer]];
+        return this.#quiz;
     }
 }

@@ -13,6 +13,7 @@ h2{
     border: 1px solid RGB(83, 100, 113);
     margin: 0 auto;
     display: block;
+    max-width: 45%;
 }
 
 section{
@@ -33,3 +34,4 @@ form{
     text-align: center;
     font-size: 2em;
 }
+

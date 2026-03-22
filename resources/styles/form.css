@@ -12,7 +12,8 @@ h1{
     display: flex;
     flex-direction: column;
     gap: 0.35em;
-    align-items: center;
+    align-items: flex-start;
+
 }
 
 #answer .tmp label{
@@ -32,12 +33,12 @@ h1{
 
 .tmp input[type="text"],
 .tmp select{
-    width: 22em;
+    width: 15em;
     height: 2.2em;
     transform: scale(1);
     line-height: 1.2;
     padding: 0.2em 0.35em;
-    font-size: 0.45em;
+    font-size: 0.45em;;
 }
 
 div.inline {
@@ -71,7 +72,7 @@ section.question, section.answer {
 #answer {
     display: block;
     width: 100%;
-    text-align: center;
+    text-align: left;
     font-size: 4em;
     word-wrap: break-word;
 }
@@ -116,4 +117,17 @@ section.question, section.answer {
     padding: 12px 20px;
     border-radius: 12px;
     border: 1px solid #444;
+}
+
+#end{
+    background-color: RGB(255, 255, 255);
+    border-radius: 20px;
+    color: RGB(0, 0, 0);
+    font-size: 3em;
+    padding: 0.1em 0.2em;
+    text-align: center;
+    bottom: 1em;
+    left: 50%;
+    position: fixed;
+    transform: translateX(-50%);
 }

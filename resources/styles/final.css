@@ -37,10 +37,12 @@ button{
 
 .red{
     background-color: RGB(255, 0, 0);
+    color: RGB(0, 0, 0);
 }
 
 .green{
     background-color: RGB(0, 255, 0);
+    color: RGB(0, 0, 0);
 }
 
 div{

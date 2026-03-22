@@ -14,20 +14,8 @@ function equals(a, b) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    let json;
-    try {
-        json = await fetch('./resources/questions.json', {cache: 'no-store'})
-            .then((res) => {
-                if (!res.ok)
-                    throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            });
-    } catch (e) {
-        alert("Could not find any questions");
-        return;
-    }
 
-    console.log(json);
+    const json = JSON.parse(sessionStorage.getItem('json'));
 
     let tbody = document.querySelector('tbody');
     let numberOfTruthAnswers = 0;
