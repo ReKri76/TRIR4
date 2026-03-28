@@ -109,13 +109,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         choose.append(button);
     });
 
-    choose.addEventListener('click', (e) => {
+    choose.addEventListener('click', e => {
         const button = e.target.closest('.button');
         if (!button)
             return;
 
         if(!button.classList.contains('green-button'))
             button.classList.add('blue-button');
+
+        document.querySelector('.current-button').classList.remove('current-button');
+        button.classList.add('current-button');
 
         const key = button.id;
         const element = new Question(json[key]);
@@ -150,6 +153,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             button.classList.add('green-button');
         });
     });
+
+    choose.querySelector('.button').classList.add('current-button');
     choose.querySelector('.button').click();
 
     document.querySelector('#end').addEventListener('click', () => {

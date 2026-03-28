@@ -103,6 +103,10 @@ section.question, section.answer {
     background-color: lawngreen;
 }
 
+.current-button{
+    border: 3px solid rgb(255,255,255);
+}
+
 .choice{
     font-size: 4em;
 }
